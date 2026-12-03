@@ -100,6 +100,11 @@ class Addon:
                 "addon",
             )
         settings.set("ZYTE_API_TRANSPARENT_MODE", True, "addon")
+        settings.set(
+            "HTTPCACHE_POLICY",
+            "scrapy_zyte_api.ScrapyZyteAPIHttpCachePolicy",
+            "addon",
+        )
 
         try:
             import scrapy_poet  # noqa: F401, PLC0415
