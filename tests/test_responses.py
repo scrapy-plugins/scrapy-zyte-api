@@ -15,6 +15,7 @@ from w3lib.encoding import resolve_encoding
 
 from scrapy_zyte_api.responses import (
     _API_RESPONSE,
+    _JSON,
     ZyteAPIJsonResponse,
     ZyteAPIMixin,
     ZyteAPIResponse,
@@ -699,3 +700,29 @@ def test__process_response_binary():
     response = _process_response(api_response, Request(URL))
     assert type(response) is ZyteAPIResponse
     assert response.body == body
+
+
+@pytest.mark.parametrize("content_encoding", [None, "br", "deflate", "gzip"])
+@pytest.mark.parametrize("name_case", [str.title, str.lower])
+def test__process_response_content_encoding(content_encoding, name_case):
+    """Content-Encoding, which Zyte API keeps although the body is already
+    decoded, does not make Content-Type be ignored when choosing the response
+    class, whatever the case of the header names, so a page with a control
+    character is still a text response."""
+    body = b"<html><head><title>a\x02b</title></head><body><h1>c</h1></body></html>"
+    headers: list[_JSON] = [
+        {"name": name_case("content-type"), "value": "text/html; charset=utf-8"}
+    ]
+    if content_encoding:
+        headers.append(
+            {"name": name_case("content-encoding"), "value": content_encoding}
+        )
+    api_response: _API_RESPONSE = {
+        "url": URL,
+        "httpResponseBody": b64encode(body).decode(),
+        "httpResponseHeaders": headers,
+    }
+    response = _process_response(api_response, Request(URL))
+    assert type(response) is ZyteAPITextResponse
+    assert b"Content-Encoding" not in response.headers
+    assert response.css("h1::text").get() == "c"
