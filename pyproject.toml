@@ -21,6 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
 ]
 requires-python = ">=3.11"
 # Sync with [min] @ tox.ini
@@ -45,7 +46,9 @@ x402 = [
 
 [project.urls]
 source = "https://github.com/scrapy-plugins/scrapy-zyte-api"
-docs = "https://scrapy-zyte-api.readthedocs.io/en/latest/"
+docs = "https://scrapy-zyte-api.readthedocs.io/en/stable/"
+issues = "https://github.com/scrapy-plugins/scrapy-zyte-api/issues"
+changelog = "https://scrapy-zyte-api.readthedocs.io/en/stable/changes.html"
 
 [tool.bumpversion]
 current_version = "0.37.0"
