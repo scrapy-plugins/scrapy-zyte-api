@@ -26,5 +26,5 @@ Scrapy plugin for seamless `Zyte API`_ integration.
 
 .. description ends
 
-* Documentation: https://scrapy-zyte-api.readthedocs.io/en/latest/
+* Documentation: https://scrapy-zyte-api.readthedocs.io/en/stable/
 * License: BSD 3-clause
